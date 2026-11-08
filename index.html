@@ -15,7 +15,7 @@
                 <h1>Expense Tracker</h1>
                 <p>Track your spending, stay in control.</p>
             </div>
-            <button class="add-expense-btn" type="button">+ Add Expense</button>
+            <button id="addExpenseBtn" class="add-expense-btn" type="button">+ Add Expense</button>
         </header>
         <main>
             <section>
@@ -40,6 +40,7 @@
                     <table class="expense-table">
                         <thead>
                             <tr class="expense-table-th">
+                                <th>Sr.</th>
                                 <th>Expense Name</th>
                                 <th>Category</th>
                                 <th>Date</th>
@@ -48,8 +49,9 @@
 
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr class="expense-table-tb">
+                        <tbody id="expense-table-body-data">
+                            <!-- <tr class="expense-table-tb">
+                                <td>1</td>
                                 <td>Grocries</td>
                                 <td>Food</td>
                                 <td>15/10/2026</td>
@@ -58,7 +60,7 @@
                                     <button class="edit-btn" type="button">Edit</button>
                                     <button class="delete-btn" type="button">Delete</button>
                                 </td>
-                            </tr>
+                            </tr> -->
                         </tbody>
                     </table>
                 </div>
@@ -66,46 +68,79 @@
         </main>
     </div>
 
-    <div class="add-edit-expense-overlay add-edit-disp-none">
+    <div id="addEditOverlay" class="add-edit-expense-overlay d-none">
         <div class="add-edit-expense">
             <h2>Add Expense</h2>
 
-            <form action="">
+            <form action="" id="addEditExpenseForm">
                 <label for="expense-name">Expense Name</label>
                 <input type="text" name="expense-name" id="expense-name" placeholder="e.g. Groceries" required>
 
-                <label for="amount">Amount (PKR)</label>
-                <input type="number" name="expense-amount" id="amount" placeholder="e.g. 2500" step="0.01" min="0.01"
-                    required>
+                <label for="expense-amount">Amount (PKR)</label>
+                <input type="number" name="expense-amount" id="expense-amount" placeholder="e.g. 2500" step="0.01"
+                    min="0.01" required>
 
-                <label for="category">Category</label>
-                <select name="category" id="category">
+                <label for="expense-category">Category</label>
+                <select name="expense-category" id="expense-category">
                     <option value="groceries">Groceries</option>
                     <option value="food">Food</option>
                 </select>
 
-                <label for="date">Date</label>
-                <input type="date" name="date" id="date">
+                <label for="expense-date">Date</label>
+                <input type="date" name="expense-date" id="expense-date">
                 <div class="expense-modal-btns">
-                    <button class="expense-cancel-btn" type="button">Cancel</button>
-                    <button class="expense-save-btn" type="submit">Save Expense</button>
+                    <button id="expenseCancelBtn" class="expense-cancel-btn" type="button">Cancel</button>
+                    <button id="expenseSaveBtn" class="expense-save-btn" type="submit">Save Expense</button>
                 </div>
             </form>
         </div>
     </div>
-
-    <div class="delete-modal-overlay delete-modal-disp-none">
+    <!-- delete modal -->
+    <div id="deleteModalOverlay" class="delete-modal-overlay d-none">
         <div class="delete-modal">
             <h2>Delete Expense?</h2>
             <p class="delete-message">
                 Are you sure you want to delete this expense? This action cannot be undone.
             </p>
+            <div class="delete-expense-details">
+
+                <label for="deleteExpenseName">Expense Name</label>
+                <input type="text" id="deleteExpenseName" readonly>
+
+                <label for="deleteExpenseAmount">Amount (PKR)</label>
+                <input type="text" id="deleteExpenseAmount" readonly>
+
+                <label for="deleteExpenseCategory">Category</label>
+                <input type="text" id="deleteExpenseCategory" readonly>
+
+                <label for="deleteExpenseDate">Date</label>
+                <input type="text" id="deleteExpenseDate" readonly>
+
+            </div>
             <div class="delete-modal-btns">
-                <button class="delete-modal-btn-cancel" type="button">Cancel</button>
-                <button class="delete-modal-confirmation" type="button">Confirm Delete</button>
+                <button id="deleteModalBtnCancel" class="delete-modal-btn-cancel" type="button">Cancel</button>
+                <button id="deleteModalConfirmation" class="delete-modal-confirmation" type="button">
+                    Confirm Delete
+                </button>
             </div>
         </div>
     </div>
+
+    <!-- alert or massage modal -->
+    <div class="alert-modal-overlay ">
+        <div class="alert-msg-modal">
+            <div class="alert-modal-header">
+                <h2>Data save or lose alert</h2>
+            </div>
+            <div class="alert-msg-body">
+                <p>resone of alert.</p>
+                <div class="btn-alert">
+                    <button class="btn-ok-alert" type="button">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="./js/main.js"></script>
 </body>
 
 </html>

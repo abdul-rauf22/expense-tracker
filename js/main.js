@@ -5,11 +5,12 @@ import {
     addExpenseBtnFunction,
     expenseCancelBtnFunction,
     editExpenseFunction,
-    deleteModalOpenFunction,
     deleteModalCloseFunction,
-    deleteExpenseDetailsFunction
+    deleteExpenseDetailsFunction,
+    alertModalCloseFunction,
+
 } from "./eventFunction.js";
-import { getExpenseValueFucntion } from "./helpingFunction.js";
+import { getExpenseValueFucntion, showAlert, renderExpenseTable } from "./helpingFunction.js";
 // console.log(elements.addExpenseBtn);
 
 export const expenseArray = JSON.parse(localStorage.getItem("expenses")) || [];
@@ -52,25 +53,49 @@ elements.expenseTableBodyData.addEventListener("click", (e) => {
 });
 
 elements.addEditExpenseForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    // console.log(`Expense Name : ${elements.expenseName.value}`);
-    const getExpenseValue = getExpenseValueFucntion();
-    if (editIndex === null) {
-        expenseArray.push(getExpenseValue);
-    } else {
-        expenseArray[editIndex] = getExpenseValue;
-        editIndex = null;
+    try {
+        e.preventDefault();
+        // console.log(`Expense Name : ${elements.expenseName.value}`);
+        const isEditing = editIndex !== null;
+        const getExpenseValue = getExpenseValueFucntion();
+        if (editIndex === null) {
+            expenseArray.push(getExpenseValue);
+
+        } else {
+            expenseArray[editIndex] = getExpenseValue;
+            editIndex = null;
+
+        }
+        localStorage.setItem("expenses", JSON.stringify(expenseArray));
+        if (isEditing) {
+            showAlert(
+                "success",
+                "Expense Updated!",
+                "Your expense has been updated successfully."
+            );
+
+        } else {
+            showAlert(
+                "success",
+                "Expense Saved!",
+                "Your expense has been saved successfully."
+            );
+
+        }
+        renderExpenseTable();
+        console.log(expenseArray);
+        elements.addEditExpenseForm.reset();
+        expenseCancelBtnFunction();
+
+    } catch (error) {
+        console.error(error);
+        renderExpenseTable();
+        showAlert(
+            "failed",
+            "Save Failed!",
+            "Your expense could not be saved."
+        );
     }
-    localStorage.setItem("expenses", JSON.stringify(expenseArray));
-
-    elements.expenseTableBodyData.innerHTML = "";
-
-    expenseArray.forEach((expense, index) => {
-        tableRowsCreation(expense, index);
-    });
-    console.log(expenseArray);
-    elements.addEditExpenseForm.reset();
-    expenseCancelBtnFunction();
 });
 
 elements.deleteModalBtnCancel.addEventListener("click", () => {
@@ -79,22 +104,46 @@ elements.deleteModalBtnCancel.addEventListener("click", () => {
 });
 
 elements.deleteModalConfirmation.addEventListener("click", () => {
+    const backupExpenses = [...expenseArray];
+    try {
+        if (deleteIndex !== null) {
+            expenseArray.splice(deleteIndex, 1);
 
-    if (deleteIndex !== null) {
+            localStorage.setItem("expenses", JSON.stringify(expenseArray));
 
-        expenseArray.splice(deleteIndex, 1);
+            renderExpenseTable();
+            deleteIndex = null;
 
+            deleteModalCloseFunction();
+
+            showAlert(
+                "success",
+                "Expense Deleted!",
+                "Your expense has been deleted successfully."
+            );
+        }
+
+    } catch (er) {
+        expenseArray.splice(0, expenseArray.length, ...backupExpenses);
+        renderExpenseTable();
         localStorage.setItem("expenses", JSON.stringify(expenseArray));
+        console.error(er);
 
-        elements.expenseTableBodyData.innerHTML = "";
-
-        expenseArray.forEach((expense, index) => {
-            tableRowsCreation(expense, index);
-        });
-
-        deleteIndex = null;
-
-        deleteModalCloseFunction();
+        showAlert(
+            "failed",
+            "Delete Failed!",
+            "Your expense could not be deleted."
+        );
     }
 
+
+
 });
+
+elements.alertModalOkBtn.addEventListener("click", () => {
+    alertModalCloseFunction();
+});
+
+// showAlert("success", "Expense Saved!", "Your expense has been saved successfully.");
+// showAlert("failed", "Save Failed!", "Your expense could not be saved.");
+

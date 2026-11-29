@@ -15,12 +15,27 @@
     border-radius: 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 16px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 .alert-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     color: #322f2f;
+}
+
+.iconAlert {
+    font-size: 28px;
+}
+
+.successAlert {
+    color: rgb(22, 163, 74);
+}
+
+.failedAlert {
+    color: rgb(239, 49, 74);
 }
 
 .btn-alert {
@@ -31,14 +46,31 @@
 
 .btn-ok-alert {
     width: 100%;
+    height: 38px;
     background-color: #2563eb;
     color: white;
-    border: #2563eb;
-    border-radius: 5px;
-    height: 25px;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
 }
 
 .btn-ok-alert:hover {
     background-color: #1a4bb5;
     font-weight: bolder;
+}
+
+#alertModalHeader {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.alert-msg-body p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
 }

@@ -20,8 +20,21 @@ export const elements = {
     deleteExpenseAmount: document.getElementById("deleteExpenseAmount"),
     deleteExpenseCategory: document.getElementById("deleteExpenseCategory"),
     deleteExpenseDate: document.getElementById("deleteExpenseDate"),
+
+    // alert modal elements
+    alertModalOverlay: document.getElementById("alertModalOverlay"),
+    alertIcon: document.getElementById("alertIcon"),
+    alertModalHeader: document.getElementById("alertModalHeader"),
+    alertModalPara: document.getElementById("alertModalPara"),
+    alertModalOkBtn: document.getElementById("alertModalOkBtn"),
+
 };
 
+// console.log(elements.alertModalOverlay);
+// console.log(elements.alertIcon);
+// console.log(elements.alertModalHeader);
+// console.log(elements.alertModalPara);
+// console.log(elements.alertModalOkBtn);
 
 // elements creating function
 

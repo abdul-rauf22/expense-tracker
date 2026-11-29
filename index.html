@@ -127,19 +127,19 @@
     </div>
 
     <!-- alert or massage modal -->
-    <div class="alert-modal-overlay d-none">
+    <div id="alertModalOverlay" class="alert-modal-overlay d-none">
         <div class="alert-msg-modal">
             <div class="alert-modal-header">
-                <i class="alertIcon"></i>
+                <i id="alertIcon" class="iconAlert fa-regular fa-circle-check"></i>
                 <h2 id="alertModalHeader">Data save or lose alert</h2>
             </div>
             <div class="alert-msg-body">
                 <p id="alertModalPara">resone of alert.</p>
                 <div class="btn-alert">
-                    <button class="btn-ok-alert" type="button">OK</button>
+                    <button id="alertModalOkBtn" class="btn-ok-alert" type="button">OK</button>
                 </div>
             </div>
-        </div> 
+        </div>
     </div>
     <script type="module" src="./js/main.js"></script>
 </body>

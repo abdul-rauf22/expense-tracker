@@ -39,3 +39,13 @@ export function deleteExpenseDetailsFunction(expense) {
 
     elements.deleteModalOverlay.classList.remove("d-none");
 }
+
+
+
+export function alertModalOpenFunction() {
+    elements.alertModalOverlay.classList.remove("d-none");
+}
+
+export function alertModalCloseFunction() {
+    elements.alertModalOverlay.classList.add("d-none");
+}

@@ -35,3 +35,17 @@ export function renderExpenseTable() {
         tableRowsCreation(expense, index);
     });
 }
+
+// console.log(expenseArray);
+
+export function calculateTotalExpense(expenseArray) {
+    const totalExpenseAmount = expenseArray.reduce((total, expense) => {
+        total += Number(expense.expenseAmount);
+        return total;
+    }, 0);
+
+    // console.log(totalExpenseAmount);
+    return totalExpenseAmount;
+}
+
+// calculateTotalExpense(expenseArray);

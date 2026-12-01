@@ -28,13 +28,12 @@ export const elements = {
     alertModalPara: document.getElementById("alertModalPara"),
     alertModalOkBtn: document.getElementById("alertModalOkBtn"),
 
+    // expense card id for dinamicaly load the total expense
+    totalExpenseAmount: document.getElementById("totalExpenseAmount"),
+
 };
 
-// console.log(elements.alertModalOverlay);
-// console.log(elements.alertIcon);
-// console.log(elements.alertModalHeader);
-// console.log(elements.alertModalPara);
-// console.log(elements.alertModalOkBtn);
+console.log(elements.totalExpenseAmount);
 
 // elements creating function
 
